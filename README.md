@@ -1,0 +1,68 @@
+# 基於設備內部時序訊號與可解釋門檻之機電負載異常偵測及安全保護切換
+
+*Interpretable Threshold-Based Load Anomaly Detection and Safety Protection Switching for Electromechanical Equipment Using Internal Time-Series Signals*
+
+> 這是 中興大學電機工程學系碩專班 乙組（控制機電） 書審研究計畫的入學前前期實作。目前所有結果都來自**模擬或公開資料**，屬於探索階段，不是研究結論。
+
+## 研究問題
+
+只用馬達驅動器原本就有的內部訊號（相電流、轉速、位置追蹤誤差），不加裝外置感測器，能不能用**可解釋的滑動視窗特徵門檻 + 遲滯確認 + 三段式保護切換（正常 / 降載預警 / 安全停機）**，在壓低正常換載造成的誤報停機的同時，仍然來得及保護真正的異常？
+
+## 方法概要
+
+| 策略 | 說明 |
+|---|---|
+| `static` | 單點電流殘差超過固定門檻（安靜運轉資料 平均+3σ）就停機 |
+| `two_stage` | 滑動視窗特徵超過基線門檻就停機（沒有遲滯、沒有降載緩衝） |
+| `three_stage` | 本研究：多特徵門檻 + 連續視窗確認 + 冷卻解除 + 降載預警/停機兩級 + 硬性電流限值直通 |
+| `blackbox`（待做） | 單步異常分數直接觸發切換（例如 Isolation Forest） |
+
+特徵：電流殘差 RMS、滑動變異數、追蹤誤差變化率。指標：誤停機次數、偵測率與漏報率（在安全時限內）、偵測延遲、非對稱綜合代價。
+
+## 目前進度
+
+| 實驗 | 內容 | 狀態 |
+|---|---|---|
+| exp001 | 合成資料上的基準策略比較，建立指標與實驗流程 | ✅ 完成 |
+
+**exp001：合成機電訊號上的三種策略比較**（`src/sim.py`；門檻與確認視窗數在獨立調參集上選出，以下為測試集）
+
+| 策略 | 誤停機 | 相對 static | 漏報率 | 平均偵測延遲 | 總代價 |
+|---|---|---|---|---|---|
+| static | 557 | – | 0.000 | 482 ms | 5570 |
+| two_stage | 558 | ≈ 0% | 0.000 | 1263 ms | 5580 |
+| three_stage | 8 | −99% | 0.007 | 1912 ms | 280 |
+
+完整結果：[`results/exp001/summary.md`](results/exp001/summary.md)
+
+**初步觀察**：單點門檻與沒有遲滯的視窗門檻，幾乎每一次正常換載突波都會誤停機；遲滯確認把誤停機壓到接近零，代價是偵測延遲變長（約 1.9 秒）。
+
+**限制（很重要）**：這個結果**大部分是資料生成假設決定的**。合成資料裡，合法換載突波只持續 0.3–1.0 秒，而選出的確認視窗約 1.1 秒，剛好比突波長，所以遲滯一定有效。真實設備的突波長度、雜訊和退化型態都不一樣。這組數字只能證明程式與評估流程可以運作，**不能拿來宣稱達成研究計畫的 40% 目標**。下一步 exp002 會刻意拉長突波，檢驗這個優勢是否還在；exp003 換成 Paderborn 公開資料。
+
+## 怎麼執行
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python src/sim.py --quick      # 快速確認可以跑
+python src/sim.py              # 完整實驗，輸出到 results/exp001/
+```
+
+## 目錄結構
+
+```
+src/            模擬與實驗程式
+experiments/    每個實驗的日誌（目的、設定、結果、解讀、限制）
+results/        實驗輸出（CSV 與摘要表）
+docs/           文獻筆記、資料來源、待決問題
+```
+
+## 參考文獻
+
+1. Niu, G., Dong, X., & Chen, Y.-J. (2023). Motor fault diagnostics based on current signatures: A review. *IEEE TIM, 72*, 3520919.
+2. Darban, Z. Z., et al. (2025). Deep learning for time series anomaly detection: A survey. *ACM Computing Surveys, 57*(1), 15.
+3. Sowmya, S., Saimurugan, M., & Edinbarough, I. (2024). Rotational machine fault diagnosis using AI strategies under variable speed condition: A review. *IEEE Access*.
+4. Brusa, E., et al. (2023). Explainable AI for machine fault diagnosis. *Applied Sciences, 13*(4), 2038.
+5. Juang, C.-F., & You, Z.-B. (2024). Reinforcement learning of an interpretable fuzzy system through a neural fuzzy actor-critic framework for mobile robot control. *IEEE TFS, 32*(6), 3655–3668.
+6. Siao, Y.-L., & Juang, C.-F. (2026). Torque estimation for cordless oil-pulse tools using a fuzzy neural network. *International Journal of Fuzzy Systems*.
