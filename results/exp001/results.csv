@@ -1,0 +1,4 @@
+strategy,false_stop,false_warn,preempted,detect_rate,miss_rate,delay_ms_mean,total_cost
+static,557,0,257,1.0,0.0,481.6279069767442,5570.0
+"two_stage (pct=99, confirm=1)",558,0,263,1.0,0.0,1262.972972972973,5580.0
+"three_stage (pct=95, confirm=110)",8,0,3,0.9932659932659933,0.006734006734006734,1911.6271186440679,280.0
