@@ -1,0 +1,7 @@
+variant,chosen_pct,chosen_confirm,false_stop,false_stop_red_vs_static_pct,delta_false_stop_vs_full,false_warn,preempted,detect_rate,miss_rate,delay_ms_mean,total_cost,delta_cost_vs_full
+static,-,-,557,0.0,549,0,257,1.0,0.0,481.6,5570.0,5290.0
+three_stage,95,110,8,98.6,0,0,3,0.9933,0.0067,1911.6,280.0,0.0
+no_hysteresis,90,1,556,0.2,548,44,256,1.0,0.0,591.4,5604.0,5324.0
+single_rms,95,110,8,98.6,0,0,3,0.9933,0.0067,1912.8,280.0,0.0
+single_err_rate,95,10,8,98.6,0,509,3,0.367,0.633,296.0,19389.0,19109.0
+no_warn_tier,95,110,8,98.6,0,0,3,0.9933,0.0067,1911.6,280.0,0.0
