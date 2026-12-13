@@ -7,7 +7,7 @@
 ## 1. Paderborn University Bearing Dataset（主要公開驗證資料）
 
 - **資料中心**：Chair of Design and Drive Technology (*Konstruktions- und Antriebstechnik*, KAt-DataCenter), Paderborn University
-- **官方網頁**：<https://mb.uni-paderborn.de/kat/forschung/kat-datacenter/bearing-datacenter/data-sets-and-download>
+- **官方網頁**：<https://mb.uni-paderborn.de/kat/forschung/kat-datacenter/bearing-datacenter/data-sets-and-download>（2026-12-13 檢查為 404，引用內容未查證）
 - **下載路徑**：
   - 官方主站格式：`https://groups.uni-paderborn.de/kat/BearingDataCenter/<CODE>.rar`
   - Zenodo 鏡像：<https://zenodo.org/records/15845309>（檔名格式 `<CODE>.rar`）
