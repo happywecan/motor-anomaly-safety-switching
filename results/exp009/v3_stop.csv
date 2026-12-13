@@ -1,0 +1,2 @@
+seed,onset_s,stop_s,peak_current_before_stop_A,decay_to_0p10A_2kHz_ms,decay_to_0p05A_2kHz_ms,decay_to_0p10A_100Hz_ms,post_stop_clean_abs_mean_A
+1002,6.65,6.75,10.002479089230055,19.5,22.5,20.0,0.0

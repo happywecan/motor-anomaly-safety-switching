@@ -1,0 +1,11 @@
+check,metric,value
+V1_normal,0.3-1.0s_pickup,"resid_spike=2.227A, unrec=0/4 (short_obs<0.55s=0), err_peak=0.4836rad, rec_recovered_only=218ms"
+V1_normal,0.3-1.0s_release,"resid_spike=2.227A, unrec=0/4 (short_obs<0.55s=0), err_peak=0.6220rad, rec_recovered_only=272ms"
+V1_normal,0.5-2.0s_pickup,"resid_spike=2.622A, unrec=0/3 (short_obs<0.55s=0), err_peak=0.6664rad, rec_recovered_only=220ms"
+V1_normal,0.5-2.0s_release,"resid_spike=2.622A, unrec=0/3 (short_obs<0.55s=0), err_peak=0.6498rad, rec_recovered_only=277ms"
+V1_normal,1.0-3.0s_pickup,"resid_spike=2.402A, unrec=0/3 (short_obs<0.55s=0), err_peak=0.5830rad, rec_recovered_only=200ms"
+V1_normal,1.0-3.0s_release,"resid_spike=2.402A, unrec=0/3 (short_obs<0.55s=0), err_peak=0.5620rad, rec_recovered_only=233ms"
+V2_derate,single_seed_1001,"resid_drop=45.0%, err_drop=40.6%"
+V2_derate,mean_5_seeds,"resid_drop=47.9%, err_drop=43.9%"
+V3_stop,seed_1002,"peak=10.00A, t_0.1A=19.5ms, t_0.05A=22.5ms"
+V4_repro,seed_1003,"exact_match=True, max_abs_diff=0.0e+00"
