@@ -1,0 +1,6 @@
+strategy,n_episodes,missed_count,miss_rate,ctrl_normal_ihard_in_deadline_all,missed_with_ctrl_ihard_ok,missed_with_pre_onset_fs,missed_just_restarted_at_onset,missed_peak_cur_le_ihard,missed_explained_by_hypothesis
+static_tuned,100,0,0.0,100,0,0,0,0,0
+blackbox,100,9,0.09,100,9,9,9,9,9
+blackbox_hyst,100,3,0.03,100,3,3,3,3,3
+two_stage,100,2,0.02,100,2,2,2,2,2
+three_stage,100,0,0.0,100,0,0,0,0,0

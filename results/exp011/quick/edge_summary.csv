@@ -1,0 +1,13 @@
+section,strategy,n_runs,pct_or_thr_low_edge,pct_or_thr_high_edge,confirm_low_edge,confirm_high_edge,any_edge_count,any_edge_pct
+sensitivity,static_tuned,6,0,0,0,0,0,0.0
+sensitivity,blackbox,6,0,6,0,0,6,100.0
+sensitivity,blackbox_hyst,6,1,0,0,4,4,66.7
+sensitivity,two_stage,6,0,6,2,0,6,100.0
+sensitivity,three_stage,6,0,0,0,0,0,0.0
+ablation,three_stage,3,0,0,0,1,1,33.3
+ablation,no_hysteresis,3,0,3,0,0,3,100.0
+ablation,only_rms_resid,3,0,1,1,1,2,66.7
+ablation,only_var_resid,3,0,0,0,0,0,0.0
+ablation,only_err_rate,3,2,1,1,0,3,100.0
+ablation,no_var_resid,3,0,1,0,0,1,33.3
+ablation,no_derate,3,0,3,0,0,3,100.0

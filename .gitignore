@@ -6,3 +6,6 @@ data/raw/
 *.rar
 *.zip
 .ipynb_checkpoints/
+
+# 實驗續跑用的中間檔（體積大，可由程式重建）
+results/**/partial/
